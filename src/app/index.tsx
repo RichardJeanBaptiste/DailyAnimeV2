@@ -22,6 +22,7 @@ export default function HomeScreen() {
             <View style={styles.quoteContainer}>
               <View style={styles.quoteTextContainer}>
                   <Text style={styles.quoteText}>{testQuote}</Text>
+                  
 
                   <View style={styles.quoteInfoContainer}>
                       <Text style={{ marginLeft: '10%'}}>Icon</Text>
@@ -76,15 +77,15 @@ const styles = StyleSheet.create({
   quoteTextContainer: {
     width: '100%',
     height: '100%',
-    position: 'relative'
+    position: 'relative',
   },
   quoteText: {
-    fontSize: 36,
-    width: '70%',
+    width: '85%',
+    height: '65%',
     position: 'absolute',
-    top: '25%',
-    left: '40%',
-    transform: 'translate(-50%, -50%)'
+    top: '5%',
+    left: '5%',
+    fontSize: 36,
   },
   quoteInfoContainer: {
     position: 'absolute',
