@@ -1,22 +1,9 @@
+import { Character, Quote } from '@/Interfaces';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 import { useQueries } from '@tanstack/react-query';
 import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
 
-interface Quote {
-    id: number,
-    character: string,
-    quote: string,
-}
-
-interface Character {
-    id: number,
-    name: string,
-    anime: string,
-    biography: string,
-    wiki: string,
-    img_links: string[],
-}
 
 interface QuoteContextType {
     quoteJson: Quote[] | null,
@@ -80,8 +67,6 @@ export const QuoteProvider= ({children} : {children: ReactNode}) => {
         if(quotesQuery.data && charsQuery.data) {
             setQuoteJson(quotesQuery.data);
             setCharJson(charsQuery.data);
-
-            console.log(charsQuery.data);
         }
 
         setTimeout(() => {

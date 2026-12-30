@@ -1,5 +1,7 @@
 import IconButton from '@/components/IconButton';
 import { useQuoteContext } from '@/components/QuoteContext';
+import { Quote } from '@/Interfaces';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -9,6 +11,25 @@ const testQuote = `Strength isn't the absence of fear. It's taking one more step
 export default function HomeScreen() {
 
   const {quoteJson, charJson} = useQuoteContext();
+
+  const [currentQuote, setCurrentQuote] = useState<Quote | null>(null);
+  const [quoteIndex, setIndex] = useState<number>(0);
+
+  useEffect(() => {
+    
+    if(quoteJson) {
+      setCurrentQuote(quoteJson[quoteIndex]);
+    }
+
+  },[quoteJson, charJson]);
+
+  useEffect(() => {
+
+    if(quoteJson) {
+      setCurrentQuote(quoteJson[quoteIndex]);
+    }
+    
+  },[quoteIndex, currentQuote]);
 
 
   return (
@@ -25,14 +46,14 @@ export default function HomeScreen() {
             {/*********************************** Quotes *****************************************/}
             <View style={styles.quoteContainer}>
               <View style={styles.quoteTextContainer}>
-                  <Text style={styles.quoteText}>{testQuote}</Text>
+                  <Text style={styles.quoteText}>{(currentQuote) ? currentQuote.quote: ""}</Text>
                   
 
                   <View style={styles.quoteInfoContainer}>
                       <Text style={{ marginLeft: '10%'}}>Icon</Text>
                       <View style={styles.quoteInfo}>
-                        <Text>Character Name</Text>
-                        <Text>Series title</Text>
+                        <Text>{(currentQuote) ? currentQuote.char_name : ""}</Text>
+                        <Text>{(currentQuote) ? currentQuote.anime: ""}</Text>
                       </View>
                   </View>
               </View>
@@ -44,7 +65,13 @@ export default function HomeScreen() {
                 <IconButton src={require('@/assets/images/tabIcons/heart_icon.png')} onPress={() => (quoteJson) ? console.log(quoteJson[0]) : console.log("No Quote Data")}/>
                 <IconButton src={require('@/assets/images/tabIcons/copy_icon.png')} onPress={() => (charJson) ? console.log(charJson[0]) : console.log("No Char Data")}/>
                 <IconButton src={require('@/assets/images/tabIcons/export_icon.png')}/>
-                <IconButton style={{ width: 150, borderRadius: '5%'}} width={100} text={"Another Quote"} startIcon={require('@/assets/images/tabIcons/rotate-right_icon.png')}/>
+                <IconButton 
+                  style={{ width: 150, borderRadius: '5%'}} 
+                  width={100} 
+                  text={"Another Quote"} 
+                  startIcon={require('@/assets/images/tabIcons/rotate-right_icon.png')}
+                  onPress={() => setIndex((prev) => prev += 1)}
+                />
             </View>
             
         </View>
