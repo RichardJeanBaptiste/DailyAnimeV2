@@ -1,4 +1,5 @@
 import IconButton from '@/components/IconButton';
+import { useQuoteContext } from '@/components/QuoteContext';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -6,8 +7,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 const testQuote = `Strength isn't the absence of fear. It's taking one more step while it's still there.`
 
 export default function HomeScreen() {
+
+  const {quoteJson, charJson} = useQuoteContext();
+
+
   return (
-    
     <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.container}>
             
@@ -37,10 +41,10 @@ export default function HomeScreen() {
             {/*********************************** Quote Buttons **********************************/}
             <View style={styles.quoteBtnContainer}>
                 
-                <IconButton src={require('@/assets/images/tabIcons/heart_icon.png')}/>
-                <IconButton src={require('@/assets/images/tabIcons/copy_icon.png')}/>
+                <IconButton src={require('@/assets/images/tabIcons/heart_icon.png')} onPress={() => (quoteJson) ? console.log(quoteJson[0]) : console.log("No Quote Data")}/>
+                <IconButton src={require('@/assets/images/tabIcons/copy_icon.png')} onPress={() => (charJson) ? console.log(charJson[0]) : console.log("No Char Data")}/>
                 <IconButton src={require('@/assets/images/tabIcons/export_icon.png')}/>
-                <IconButton style={{ width: '150', borderRadius: '5%'}} width={100} text={"Another Quote"} startIcon={require('@/assets/images/tabIcons/rotate-right_icon.png')}/>
+                <IconButton style={{ width: 150, borderRadius: '5%'}} width={100} text={"Another Quote"} startIcon={require('@/assets/images/tabIcons/rotate-right_icon.png')}/>
             </View>
             
         </View>

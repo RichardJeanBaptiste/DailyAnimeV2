@@ -2,9 +2,9 @@ import { Image } from 'expo-image';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
  
 
-export default function IconButton({src, text, style, startIcon, endIcon, width, height}: any) {
+export default function IconButton({src, text, style, startIcon, endIcon, width, height, onPress}: any) {
     return (
-        <Pressable style={[styles.container, style]}>
+        <Pressable style={({ pressed }) => [styles.container, style, pressed && styles.pressed]} onPress={onPress}>
             <View style={{ width: (width) ? width: 20, height: (height) ? height: 20, display:'flex', flexDirection: 'row' }}>
                 {(startIcon) ?
                     <Image
@@ -50,5 +50,8 @@ const styles = StyleSheet.create({
         height: 45,
         alignItems: 'center',
         justifyContent: 'center'
-    }
+    },
+    pressed: {
+        opacity: 0.2, // TouchableOpacity's default; 0.5-0.7 is subtler
+    },
 })
